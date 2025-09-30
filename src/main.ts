@@ -4,7 +4,10 @@ export function add(numberStr: string): number {
   }
 
   const defaultDelimiter = ',';
-  const numbers = numberStr.split(defaultDelimiter).map(Number);
-  const sum = numbers.reduce((acc, curr) => acc + curr, 0);
-  return sum;
+  let delimiters = [defaultDelimiter, '\n'];
+
+  const regex = new RegExp(`[${delimiters.join('')}]`);
+  const numbers = numberStr.split(regex).map(num => parseInt(num, 10));
+
+  return numbers.reduce((sum, num) => sum + num, 0);
 }
