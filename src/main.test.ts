@@ -47,3 +47,7 @@ test('multiple negative numbers throw an exception', () => {
 test('Numbers bigger than 1000 should be ignored', () => {
     expect(add('2,1001')).toBe(2);
 });
+
+test('Delimiters can be of any length', () => {
+    expect(add('//[***]\n1***2***3')).toBe(6);
+});
