@@ -17,7 +17,7 @@ test('multiple numbers separated by commas returns their sum', () => {
 });
 
 test('handles large numbers correctly', () => {
-    expect(add('1000,2000,3000')).toBe(6000);
+    expect(add('1000,2000,3000')).toBe(1000);
 });
 
 test('should add even with new lines', () => {
@@ -38,4 +38,12 @@ test('switching delimiters with different character', () => {
 
 test('negative numbers throw an exception', () => {
     expect(() => add('1,-2,3,-4')).toThrow('negatives not allowed: -2, -4');
+});
+
+test('multiple negative numbers throw an exception', () => {
+    expect(() => add('-1,-2,-3')).toThrow('negatives not allowed: -1, -2, -3');
+});
+
+test('Numbers bigger than 1000 should be ignored', () => {
+    expect(add('2,1001')).toBe(2);
 });
