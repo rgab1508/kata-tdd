@@ -23,3 +23,11 @@ test('handles large numbers correctly', () => {
 test('should add even with new lines', () => {
     expect(add('1\n2,3')).toBe(6);
 });
+
+test('should handle multiple new lines', () => {
+    expect(add('1\n2\n3,4')).toBe(10);
+});
+
+test('switched delimiters', () => {
+    expect(add('//;\n1;2')).toBe(3);
+});
