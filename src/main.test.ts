@@ -19,3 +19,7 @@ test('multiple numbers separated by commas returns their sum', () => {
 test('handles large numbers correctly', () => {
     expect(add('1000,2000,3000')).toBe(6000);
 });
+
+test('should add even with new lines', () => {
+    expect(add('1\n2,3')).toBe(6);
+});
