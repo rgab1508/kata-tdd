@@ -22,6 +22,10 @@ export function add(numberStr: string): number {
       return acc;
     }
 
+    if(num > 1000) {
+      return acc;
+    }
+
     acc.sum += num;
     return acc;
   }, {sum: 0, negativeNumbers: []});
