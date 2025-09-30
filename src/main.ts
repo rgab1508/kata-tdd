@@ -16,5 +16,19 @@ export function add(numberStr: string): number {
   const regex = new RegExp(`[${delimiters.join('')}]`);
   const numbers = numberStr.split(regex).map(num => parseInt(num, 10));
 
-  return numbers.reduce((sum, num) => sum + num, 0);
+  const { sum, negativeNumbers } = numbers.reduce<{ sum: number; negativeNumbers: number[]}>((acc, num) => {
+    if(num < 0) {
+      acc.negativeNumbers.push(num);
+      return acc;
+    }
+
+    acc.sum += num;
+    return acc;
+  }, {sum: 0, negativeNumbers: []});
+
+  if(negativeNumbers.length) {
+    throw new Error(`negatives not allowed: ${negativeNumbers.join(', ')}`);
+  }
+
+  return sum;
 }
