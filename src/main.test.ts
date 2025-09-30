@@ -31,3 +31,11 @@ test('should handle multiple new lines', () => {
 test('switched delimiters', () => {
     expect(add('//;\n1;2')).toBe(3);
 });
+
+test('switching delimiters with different character', () => {
+    expect(add('//#\n2#3#5')).toBe(10);
+});
+
+test('negative numbers throw an exception', () => {
+    expect(() => add('1,-2,3,-4')).toThrow('negatives not allowed: -2, -4');
+});

@@ -13,8 +13,6 @@ export function add(numberStr: string): number {
     numberStr = numberStr.substring(delimiterEndIndex + 1);
   }
 
-  console.log('delimiters', delimiters)
-
   const regex = new RegExp(`[${delimiters.join('')}]`);
   const numbers = numberStr.split(regex).map(num => parseInt(num, 10));
 
