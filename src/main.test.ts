@@ -51,3 +51,19 @@ test('Numbers bigger than 1000 should be ignored', () => {
 test('Delimiters can be of any length', () => {
     expect(add('//[***]\n1***2***3')).toBe(6);
 });
+
+test('Allow multiple delimiters', () => {
+    expect(add('//[*][%]\n1*2%3')).toBe(6);
+});
+
+test('Allow multiple delimiters with length longer than one char', () => {
+    expect(add('//[***][%%]\n1***2%%3')).toBe(6);
+});
+
+test('complex delimiter scenario', () => {
+    expect(add('//[**][%%][@@]\n1**2%%3@@4')).toBe(10);
+});
+
+test('complex delimiter with special regex characters', () => {
+    expect(add('//[.*][%$][+]\n1.*2%$3+4')).toBe(10);
+});
